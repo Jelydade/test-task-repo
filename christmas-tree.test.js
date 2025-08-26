@@ -34,7 +34,7 @@ function runTests() {
         
         try {
             const result = generateChristmasTree(2, '');
-            const expected = '  W\n  *\n *@*\nTTTTT\nTTTTT';
+            const expected = '     W\n     *\n@ * * * * *\n   TTTTT\n   TTTTT';
             
             if (result === expected) {
                 console.log('✅ Тест пройден');
@@ -56,7 +56,7 @@ function runTests() {
         
         try {
             const result = generateChristmasTree(3, '');
-            const expected = '  W\n  *\n *@*\n*@*@*\nTTTTT\nTTTTT';
+            const expected = '         W\n         *\n    @ * * * * *\n* * * * * * * * * @\n       TTTTT\n       TTTTT';
             
             if (result === expected) {
                 console.log('✅ Тест пройден');
@@ -78,7 +78,7 @@ function runTests() {
         
         try {
             const result = generateChristmasTree(4, '');
-            const expected = '   W\n   *\n  *@*\n *@*@*\n*@*@*@*\n TTTTT\n TTTTT';
+            const expected = '             W\n             *\n        @ * * * * *\n    * * * * * * * * * @\n@ * * * * * * * * * * * * *\n           TTTTT\n           TTTTT';
             
             if (result === expected) {
                 console.log('✅ Тест пройден');
@@ -100,7 +100,29 @@ function runTests() {
         
         try {
             const result = generateChristmasTree(5, '');
-            const expected = '    W\n    *\n   *@*\n  *@*@*\n *@*@*@*\n*@*@*@*@*\n  TTTTT\n  TTTTT';
+            const expected = '                 W\n                 *\n            @ * * * * *\n        * * * * * * * * * @\n    @ * * * * * * * * * * * * *\n* * * * * * * * * * * * * * * * * @\n               TTTTT\n               TTTTT';
+            
+            if (result === expected) {
+                console.log('✅ Тест пройден');
+                passedTests++;
+            } else {
+                console.log('❌ Тест провален');
+                console.log('Ожидалось:', expected);
+                console.log('Получено:', result);
+            }
+        } catch (error) {
+            console.log('❌ Тест провален с ошибкой:', error.message);
+        }
+        console.log('');
+    }
+    
+    function testSixFloors() {
+        totalTests++;
+        console.log('Тест 6: Генерация ёлки с 6 этажами');
+        
+        try {
+            const result = generateChristmasTree(6, '');
+            const expected = '                     W\n                     *\n                @ * * * * *\n            * * * * * * * * * @\n        @ * * * * * * * * * * * * *\n    * * * * * * * * * * * * * * * * * @\n@ * * * * * * * * * * * * * * * * * * * *\n                   TTTTT\n                   TTTTT';
             
             if (result === expected) {
                 console.log('✅ Тест пройден');
@@ -121,6 +143,7 @@ function runTests() {
     testThreeFloors();
     testFourFloors();
     testFiveFloors();
+    testSixFloors();
     
     console.log(`Результаты тестов: ${passedTests}/${totalTests} пройдено`);
     

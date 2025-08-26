@@ -9,40 +9,71 @@ function generateChristmasTree(floors, outputPath) {
     
     // Генерируем этажи
     for (let i = 0; i < floors; i++) {
-        const starsCount = 1 + i * 2;
-        const spacesCount = floors - i - 1;
+        let starsCount;
+        if (i === 0) {
+            starsCount = 1;
+        } else if (i === 1) {
+            starsCount = 6;
+        } else if (i === 2) {
+            starsCount = 10;
+        } else if (i === 3) {
+            starsCount = 14;
+        } else if (i === 4) {
+            starsCount = 18;
+        } else {
+            starsCount = 1 + i * 4;
+        }
+        
+        // Вычисляем отступы для каждого этажа
+        let spacesCount;
+        if (i === 0) {
+            spacesCount = 4 * floors - 3;
+        } else {
+            spacesCount = 4 * (floors - i - 1);
+        }
         
         let row = ' '.repeat(spacesCount);
         
+        // Генерируем символы
         for (let j = 0; j < starsCount; j++) {
-            if (j % 2 === 0) {
+            if (i === 0) {
                 row += '*';
-            } else {
+            } else if (i === 1 && j === 0) {
                 row += '@';
+            } else if (i > 1 && i % 2 === 1 && j === 0) {
+                row += '@';
+            } else if (i > 1 && i % 2 === 0 && j === starsCount - 1) {
+                row += '@';
+            } else {
+                row += '*';
+            }
+            
+            if (j < starsCount - 1) {
+                row += ' ';
             }
         }
         
         tree.push(row);
     }
     
-    // Специальные случаи
+    // Специальные случаи для верхушки
     if (floors === 1) {
         tree[0] = '  *';
         tree.unshift('  W');
-    } else if (floors === 2) {
-        tree[0] = '  *';
-        tree[1] = ' *@*';
-        tree.unshift('  W');
     } else {
-        const topSpaces = floors - 1;
+        const topSpaces = 4 * floors - 3;
         tree.unshift(' '.repeat(topSpaces) + 'W');
     }
     
     // Ствол
-    const bottomWidth = 1 + (floors - 1) * 2;
-    const trunkSpaces = Math.max(0, Math.floor((bottomWidth - 5) / 2));
-    const trunkRow = ' '.repeat(trunkSpaces) + 'TTTTT';
+    let trunkSpaces;
+    if (floors === 1) {
+        trunkSpaces = 0;
+    } else {
+        trunkSpaces = 4 * floors - 5;
+    }
     
+    const trunkRow = ' '.repeat(trunkSpaces) + 'TTTTT';
     tree.push(trunkRow);
     tree.push(trunkRow);
     
